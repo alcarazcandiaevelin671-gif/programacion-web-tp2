@@ -1,0 +1,154 @@
+/* --- Variables Globales --- */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #27ae60;
+    --bg-light: #f4f7f6;
+    --text-dark: #333;
+    --border-ui: #e2e8f0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-light);
+    padding: 30px;
+    color: var(--text-dark);
+}
+
+/* --- Contenedor Estilo Factura (Requisito PDF) --- */
+#factura {
+    background: white;
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.header-empresa {
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+}
+
+h1 { text-align: center; color: var(--primary-color); text-transform: uppercase; }
+
+/* --- Grid de Productos Disponibles --- */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.producto-card {
+    border: 1px solid var(--border-ui);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: #fff;
+}
+
+.producto-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.producto-card h4 { margin: 10px 0; color: var(--primary-color); }
+
+/* --- Botones --- */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 8px;
+}
+
+.btn-add:hover { background-color: #34495e; }
+
+/* --- Tabla del Carrito --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--primary-color);
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-ui);
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-ui);
+}
+
+/* --- Totales (Persistencia y Acumulado) --- */
+.totales-container {
+    text-align: right;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--primary-color);
+}
+
+#total-acumulado {
+    font-size: 1.5em;
+    color: var(--accent-color);
+}
+
+/* --- Media Print (Exportar a PDF) --- */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; padding: 0; }
+    #factura { box-shadow: none; border: none; width: 100%; padding: 0; }
+    
+    /* Mostrar solo el detalle del comprobante */
+    body * { visibility: hidden; }
+    #factura, #factura * { visibility: visible; }
+}
+/* Estilos para las imágenes del catálogo */
+.img-producto {
+    width: 100%;
+    height: 150px;
+    object-fit: contain; /* Para que la imagen no se corte */
+    background: #fdfdfd;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.producto-card {
+    background: white;
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.producto-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.precio-tag {
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+/* Ajuste para la tabla del carrito */
+#tabla-carrito td {
+    display: flex;
+    align-items: center;
+}

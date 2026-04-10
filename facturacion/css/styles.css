@@ -1,0 +1,160 @@
+/* Variables de color para fácil mantenimiento */
+:root {
+    --primary-color: #2c3e50;    /* Azul medianoche */
+    --accent-color: #3498db;     /* Azul profesional */
+    --danger-color: #e74c3c;     /* Rojo suave para eliminar */
+    --bg-color: #f8f9fa;         /* Gris muy claro */
+    --text-color: #333;
+    --border-color: #e0e0e0;
+}
+
+body { 
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; 
+    padding: 40px; 
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+#factura { 
+    background: white; 
+    padding: 50px; 
+    border-radius: 8px;
+    max-width: 900px; 
+    margin: auto; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+    border: 1px solid var(--border-color);
+}
+
+/* --- Encabezado --- */
+.header-empresa { 
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--primary-color); 
+    padding-bottom: 20px; 
+    margin-bottom: 40px; 
+}
+
+.header-empresa h2 { 
+    margin: 0; 
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+
+.header-empresa p { margin: 2px 0; font-size: 0.85em; color: #7f8c8d; }
+
+h1 { 
+    font-weight: 300; 
+    text-transform: uppercase; 
+    letter-spacing: 3px; 
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Inputs Estilizados --- */
+.datos-cliente { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px; 
+}
+
+input { 
+    padding: 10px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus { border-color: var(--accent-color); }
+
+/* --- Tabla Minimalista --- */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin: 30px 0; 
+}
+
+th { 
+    background-color: #fcfcfc; 
+    color: var(--primary-color); 
+    font-size: 0.9em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border-color);
+    padding: 15px;
+}
+
+td { 
+    padding: 12px 15px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+#btn-agregar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+}
+
+#btn-agregar:hover { background-color: var(--accent-color); }
+
+.no-print button { /* Botón X de eliminar */
+    background-color: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    padding: 5px 10px;
+}
+
+.no-print button:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* --- Totales --- */
+.totales-container { 
+    text-align: right; 
+    margin-top: 30px; 
+}
+
+.totales-container p { margin: 5px 0; color: #7f8c8d; }
+.totales-container strong { 
+    font-size: 1.5em; 
+    color: var(--primary-color); 
+    border-top: 1px solid var(--border-color);
+    display: inline-block;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+/* --- Controles Flotantes --- */
+.controles {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+.controles button {
+    background-color: #27ae60;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1em;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* --- Impresión --- */
+@media print {
+    .no-print, .controles { display: none !important; }
+    body { background: white; padding: 0; }
+    #factura { border: none; box-shadow: none; width: 100%; padding: 0; }
+    input { border: none !important; }
+}

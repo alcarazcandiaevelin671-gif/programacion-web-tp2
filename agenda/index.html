@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda Inteligente - Tema 5</title>
+    <link rel="stylesheet" href="../certificados/css/styles.css"> </head>
+<body>
+<div id="factura">
+    <h1>Gestión de Eventos</h1>
+    
+    <div class="no-print">
+        <h3>Nuevo / Editar Evento</h3>
+        <input type="hidden" id="edit-index">
+        <div class="datos-cliente">
+            <input type="text" id="titulo" placeholder="Título del Evento">
+            <input type="date" id="fecha-ev">
+            <input type="text" id="desc" placeholder="Descripción">
+            <button id="btn-guardar" onclick="guardarEvento()">Guardar Evento</button>
+        </div>
+        <hr>
+        <h3>Filtrar por Fecha</h3>
+        <div class="datos-cliente">
+            <input type="date" id="desde">
+            <input type="date" id="hasta">
+            <button onclick="renderizarEventos()">Filtrar</button>
+        </div>
+    </div>
+
+    <table id="tabla-eventos">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Evento</th>
+                <th>Descripción</th>
+                <th class="no-print">Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-agenda"></tbody>
+    </table>
+</div>
+<script src="js/agenda.js"></script>
+</body>
+</html>

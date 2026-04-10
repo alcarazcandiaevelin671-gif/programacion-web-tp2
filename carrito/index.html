@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda Online - Tema 4</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="factura"> <div class="header-empresa">
+        <h2>TECH-SHOP VILLARRICA</h2>
+        <p>Tu tienda de confianza | Comprobante de Compra</p>
+    </div>
+
+    <h1>Carrito de Compras</h1>
+
+    <div class="no-print" style="margin-bottom: 20px;">
+        <input type="text" id="filtro-nombre" placeholder="🔍 Filtrar productos por nombre..." oninput="filtrarProductos()" style="width: 100%;">
+    </div>
+
+    <div class="grid-productos no-print">
+        <h3>Productos Disponibles</h3>
+        <div id="lista-disponibles"></div>
+    </div>
+
+    <hr class="no-print">
+
+    <h3>Detalle de tu Compra</h3>
+    <table id="tabla-carrito">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th class="no-print">Acción</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-carrito"></tbody>
+    </table>
+
+    <div class="totales-container">
+        <strong>Total Final: <span id="total-acumulado">0</span> Gs.</strong>
+    </div>
+</div>
+
+<div class="controles no-print">
+    <button onclick="window.print()" style="background-color: #27ae60;">Generar Comprobante PDF</button>
+</div>
+
+<script src="js/carrito.js"></script>
+</body>
+</html>

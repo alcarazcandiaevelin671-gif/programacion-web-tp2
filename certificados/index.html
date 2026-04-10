@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Certificados - Tema 3</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="no-print" id="panel-control">
+    <h2>Configuración del Certificado</h2>
+    <div class="datos-cliente">
+        <input type="text" id="nombre-alumno" placeholder="Nombre del Alumno">
+        <input type="text" id="curso" placeholder="Nombre del Curso o Taller">
+        <input type="date" id="fecha-entrega">
+        <button id="btn-agregar" onclick="generarCertificado()">Actualizar Vista</button>
+    </div>
+</div>
+
+<div id="factura"> <div class="certificado-borde">
+        <div class="certificado-contenido">
+            <div class="institucion-header">
+    <img src="img/logo-unves.png" alt="Logo UNVES - Facultad Politécnica" class="logo-cert">
+    <div class="texto-header">
+        <p class="institucion-nombre">UNIVERSIDAD NACIONAL DE VILLARRICA DEL ESPÍRITU SANTO</p>
+        <p class="facultad-nombre">FACULTAD POLITÉCNICA</p>
+    </div>
+</div>
+            <h1 class="titulo-cert">CERTIFICADO</h1>
+            <p class="subtitulo">DE RECONOCIMIENTO A:</p>
+            
+            <h2 id="display-nombre">[Nombre del Participante]</h2>
+            
+            <p class="texto-legal">
+                Por haber completado satisfactoriamente los requisitos académicos del curso de:
+            </p>
+            <h3 id="display-curso">[Nombre del Curso]</h3>
+            
+            <div class="footer-cert">
+                <div class="firma">
+                    <div class="linea-firma"></div>
+                    <p>Director Académico</p>
+                </div>
+                <div class="fecha-info">
+                    <p>Villarrica, <span id="display-fecha">__/__/____</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="controles no-print">
+    <button onclick="window.print()" style="background-color: #d4af37; color: black;">Imprimir Certificado (PDF)</button>
+</div>
+
+<script src="js/certificados.js"></script>
+</body>
+</html>
